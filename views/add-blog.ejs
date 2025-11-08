@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add New Blogs</title>
+  </head>
+<form action="/add-blog" method="POST">
+  <input type="hidden" name="token" value="<%= token %>" />
+
+  <label for="title">Title:</label>
+  <input id="title" name="title" type="text" required />
+
+  <label for="data">Data:</label>
+  <input id="data" name="data" type="text" required />
+
+  <label for="anonymous">Anonymous:</label>
+  <input id="anonymous" name="anonymous" type="checkbox" />
+
+  <label for="isprivate">Private:</label>
+  <input id="isprivate" name="isprivate" type="checkbox" />
+
+  <button type="submit">Add Blog</button>
+</form>
+</body>
+</html>

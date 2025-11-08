@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model File_Storage {
+  id       Int    @id @default(autoincrement())
+  filename String
+  content  Bytes
+  authorId Int
+  Users    Users  @relation(fields: [authorId], references: [id])
+}
+
+model Users {
+  id           Int            @id @default(autoincrement())
+  username     String         @unique
+  password     String
+  File_Storage File_Storage[]
+  storage Blogs[]
+}
+
+model Blogs{
+  id Int @id @default(autoincrement())
+  time DateTime @default(now())
+  author Users @relation(fields: [authorId], references: [id])
+  authorId Int
+  title String
+  data String
+  commit Commits[]
+  anonymous Boolean
+  private Boolean
+
+}
+
+model Commits {
+  id  Int @id @default(autoincrement())
+  time DateTime @default(now())
+  author String
+  data String
+  blog Blogs @relation(fields: [blogId], references: [id])
+  blogId Int
+  publicstore publicstorage @relation(fields: [publicId], references: [id])
+  publicId Int
+}
+
+model publicstorage {
+  id Int @id @default(autoincrement())
+  time DateTime
+  author String
+  title String
+  data String
+  commit Commits[]
+  anonymous Boolean
+}

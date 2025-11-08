@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+</head>
+<body>
+    <h1>WELCOME To Hao's Blog</h1>
+    <a href="/sign-up">Create a account</a>
+    <a href="/log-in">Log-In</a>
+
+     <% for(let i=0;i<files.length; i++){%>
+            <div>
+              <p><strong>Blog Title: </strong><%=files[i].title %></p>
+              <div>
+                <% if(files[i].anonymous){%>
+                <p><strong>Author: </strong> Anonymous</p>
+                <%}else{%>
+                <p><strong>Author: </strong><%=files[i].author %></p>
+                <%}%>
+                <p><strong>Message: </strong><%=files[i].data %></p>
+
+                <p><strong>Time: </strong><%=files[i].time %></p>
+              </div>
+
+                <p><strong>Commit Lists</strong></p>
+                <% for(let c=0;c<files[i].commit.length; c++){%>
+                    <p><strong>commit: </strong><%=files[i].commit[c].data %></p>
+                    <p><strong>Author: </strong><%=files[i].commit[c].author %></p>
+                    <p><strong>time: </strong><%=files[i].commit[c].time %></p>
+                <%}%>
+            </div>
+        <%}%>
+</body>
+</html>

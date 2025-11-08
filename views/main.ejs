@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Page</title>
+  </head>
+  <body>
+    <h1>WELCOME BACK <%= user %></h1>
+    <a href="/log-out?token=<%= token %>">LOG OUT</a>
+    <a href="/add-blog?token=<%= token %>">Add Blog</a>
+
+    <% for(let i = 0; i < (files && Array.isArray(files) ? files.length : 0);
+    i++) { %>
+    <div>
+      <p><strong>Title: </strong><%= files[i].title %></p>
+      <p><strong>Data: </strong><%= files[i].data %></p>
+      <p><strong>Author: </strong><%= files[i].authorId %></p>
+      <p><strong>Post Date: </strong><%= files[i].time %></p>
+
+      <button type="button">
+        <a href="/delete/<%= files[i].id %>?token=<%= token %>">Delete</a>
+      </button>
+
+      <div>
+        <strong>Commit </strong>
+        <a href="/add-commit/<%= files[i].id %>?token=<%= token %>"
+          >Add Commit</a
+        >
+
+        <% for(let x = 0; x < (files[i].commit && Array.isArray(files[i].commit)
+        ? files[i].commit.length : 0); x++) { %>
+        <p><strong>User: </strong><%= files[i].commit[x].authorId %></p>
+        <p><strong>Post: </strong><%= files[i].commit[x].data %></p>
+        <p><strong>Date: </strong><%= files[i].commit[x].time %></p>
+        <% } %>
+      </div>
+    </div>
+    <% } %>
+  </body>
+</html>
